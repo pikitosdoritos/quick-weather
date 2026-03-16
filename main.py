@@ -11,39 +11,44 @@ catalog = {
     "Uzhhorod": "https://sinoptik.ua/pohoda/uzhhorod",
 }
 
-i = 1
-
-def show_catalog(i):
-    print("==" * 80)
-    print("Weather in Ukraine")
-    for city in catalog.keys():
-        print(f"{i}. {city}")
-        i += 1
-
-show_catalog(i)
-
-selected_city = int(input("Choose city: "))
 cities = list(catalog.keys())
 
-if 1 <= selected_city <= len(cities):
-    city = cities[selected_city - 1]
-    url = catalog[city]
-    response = requests.get(url)
-    
-    soup = BeautifulSoup(response.text, 'html.parser')
-    min_temp = soup.find("p", string="мін.").find_next("p").text
-    max_temp = soup.find("p", string="макс.").find_next("p").text
-    day = soup.find("span", class_="xM6dxfW4").text
-    date = soup.find("span", class_="RSWdP9mW").text
-    month = soup.find("span", class_="yQxWb1P4").text
-    condition = soup.find("div", attrs={"aria-label": True})["aria-label"]
-        
+def show_catalog():
     print("==" * 80)
-    print(f"Weather in {city}")
-    print(f"{day.capitalize()} {date} {month}")
-    print(f"Min temperature: {min_temp}")
-    print(f"Max temperature: {max_temp}")
-    print(f"Condition: {condition}")
+    print("Weather in Ukraine")
+    for i, city in enumerate(catalog.keys(), start=1):
+        print(f"{i}. {city}")
+        
+def show_weather(selected_city):    
+    if 1 <= selected_city <= len(cities):
+        city = cities[selected_city - 1]
+        url = catalog[city]
+        
+        response = requests.get(url)
+        
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        min_temp = soup.find("p", string="мін.").find_next("p").text
+        max_temp = soup.find("p", string="макс.").find_next("p").text
+        
+        day = soup.find("span", class_="xM6dxfW4").text
+        date = soup.find("span", class_="RSWdP9mW").text
+        month = soup.find("span", class_="yQxWb1P4").text
+        
+        condition = soup.find("div", attrs={"aria-label": True})["aria-label"]
+            
+        print("==" * 80)
+        print(f"Weather in {city}")
+        print(f"{day.capitalize()} {date} {month}")
+        print(f"Min temperature: {min_temp}")
+        print(f"Max temperature: {max_temp}")
+        print(f"Condition: {condition}")
 
-else:
-    print("Invalid choice")
+    else:
+        print("Invalid choice")
+        
+show_catalog()
+
+selected_city = int(input("Choose city: "))
+
+show_weather(selected_city)
