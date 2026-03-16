@@ -25,8 +25,8 @@ show_catalog(i)
 selected_city = int(input("Choose city: "))
 cities = list(catalog.keys())
 
-if 1 <= choosen_city <= len(cities):
-    city = cities[choosen_city - 1]
+if 1 <= selected_city <= len(cities):
+    city = cities[selected_city - 1]
     url = catalog[city]
     response = requests.get(url)
     
