@@ -1,3 +1,4 @@
+from bs4 
 import requests
 
 catalog = {
@@ -27,9 +28,9 @@ cities = list(catalog.keys())
 if 1 <= choosen_city <= len(cities):
     city = cities[choosen_city - 1]
     url = catalog[city]
-
-    print(f"You chose {city}")
-    print(f"Weather page: {url}")
+    response = requests.get(url)
+    res = response.json()
+    print(res)
 
 else:
     print("Invalid choice")
