@@ -31,7 +31,19 @@ if 1 <= selected_city <= len(cities):
     response = requests.get(url)
     
     soup = BeautifulSoup(response.text, 'html.parser')
-    
-    print(soup)
+    min_temp = soup.find("p", string="мін.").find_next("p").text
+    max_temp = soup.find("p", string="макс.").find_next("p").text
+    day = soup.find("span", class_="xM6dxfW4").text
+    date = soup.find("span", class_="RSWdP9mW").text
+    month = soup.find("span", class_="yQxWb1P4").text
+    condition = soup.find("div", attrs={"aria-label": True})["aria-label"]
+        
+    print("==" * 80)
+    print(f"Weather in {city}")
+    print(f"{day.capitalize()} {date} {month}")
+    print(f"Min temperature: {min_temp}")
+    print(f"Max temperature: {max_temp}")
+    print(f"Condition: {condition}")
+
 else:
     print("Invalid choice")
