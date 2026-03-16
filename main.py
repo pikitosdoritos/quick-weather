@@ -22,15 +22,16 @@ def show_catalog(i):
 
 show_catalog(i)
 
-choosen_city = int(input("Choose city: "))
+selected_city = int(input("Choose city: "))
 cities = list(catalog.keys())
 
 if 1 <= choosen_city <= len(cities):
     city = cities[choosen_city - 1]
     url = catalog[city]
     response = requests.get(url)
-    res = response.json()
-    print(res)
-
+    
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    print(soup)
 else:
     print("Invalid choice")
